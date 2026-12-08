@@ -50,3 +50,9 @@ LoRA-r8/r16通过现有factory接入，训练与评测约定不变。实现见 [
 ## Step1 A/B/C 整合状态
 
 A 的 Linear Probe、B 的 LoRA-r8/r16 与 C 的单/五提示已合并，指标、资源和交接完整性见 [Step1 整合与交接说明](docs/step1_delivery.md)。大体积预测、特征和 checkpoint 继续通过仓库外交付。
+
+## Step 2 分类评测
+
+A 部分已完成线性探针、LoRA-r8 和 LoRA-r16 在 MIMIC 源域与 CheXpert 目标域的分类评测。交付包括两域指标、逐病种结果、标注预算曲线、迁移下降图和病例筛选说明。
+
+两人分工与各自的成果入口见 [Step 2 README](step2/README.md)。
