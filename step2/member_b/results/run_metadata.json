@@ -1,0 +1,114 @@
+{
+  "status": "formal_predictions_evaluated",
+  "analysis_mode": "recomputed_from_formal_predictions",
+  "patient_prediction_evaluation_performed": true,
+  "case_analysis_complete": true,
+  "source_commit": "7458ce56977f850aa2e671bbe6103ae5a9fc2d1b",
+  "input_sha256": {
+    "docs/results/member_c/member_c_formal_summary.json": "cc3f91fd511d240c346c8a29603aa421ae20f740a2c026197aac22a70f8a43b1",
+    "docs/results/member_c/member_c_metrics.csv": "30299f7d5280c87978a508a687a359620c6fb1a2689a4fdba5683376bf4ed9d1",
+    "docs/results/step1_metrics_summary.csv": "4abd0b74551ddf6cc929fd166e55db442e4fc817bae013b4cb7c57570fbe78a1",
+    "data/mimic_manifest.csv": "f8b39bf71470cc1d3afe9d9a8979dd050aa3d3a98b412cc5804ef85f7ea71851",
+    "data/chexpert_manifest.csv": "5aa1c0607c90983c5de0c341258efa06fc3509bfea2a5815d4a73a14f7787696",
+    "step2/member_a/results/run_metadata.json": "014387804317bc266f9cd7b1313ed20e0cd860790427125ff76918fcd013bad9"
+  },
+  "script_sha256": "aa10666db25fbf57f9e03b4566cbf0a70cc45a90806171b670769b7a501faea2",
+  "python": "3.9.6",
+  "matplotlib": "3.9.4",
+  "numpy": "2.0.2",
+  "threshold": 0.5,
+  "common_auc_classes": [
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Pleural Effusion"
+  ],
+  "checks_passed": [
+    "four_sha256_match_member_a",
+    "formal_scope_and_identity",
+    "sample_id_unique_and_paired",
+    "complete_expected_valid_test_samples",
+    "labels_and_masks_match_manifest",
+    "probabilities_finite_in_range",
+    "shared_metrics_recomputation_matches_step1",
+    "paired_count_partition",
+    "five_unique_case_patients",
+    "selected_case_images_exist_and_decode"
+  ],
+  "not_checked": [
+    "clinical_radiograph_interpretation"
+  ],
+  "missing_formal_predictions": [],
+  "prediction_inputs": [
+    {
+      "filename": "predictions_experiment_pretrained_chexpert_test_100pct_seed42.csv",
+      "sha256": "23002f394b1d5fd2aaee53f2cae245218aa32904ebf0c69792cda8f5a86f0841",
+      "matches_member_a_reference": true,
+      "domain": "chexpert",
+      "method": "pretrained",
+      "rows": 762,
+      "bytes": 232360
+    },
+    {
+      "filename": "predictions_experiment_pretrained_mimic_test_100pct_seed42.csv",
+      "sha256": "191ecc92ea77e3544572f8c3e383b24fad77f7cde8e14bcb54537e41b1936e14",
+      "matches_member_a_reference": true,
+      "domain": "mimic",
+      "method": "pretrained",
+      "rows": 206,
+      "bytes": 72762
+    },
+    {
+      "filename": "predictions_experiment_pretrained_5prompts_chexpert_test_100pct_seed42.csv",
+      "sha256": "79364fe85c681761a8d619d41bf8e6337d2d8025d2b7fa7fbdf87c0884814e28",
+      "matches_member_a_reference": true,
+      "domain": "chexpert",
+      "method": "pretrained_5prompts",
+      "rows": 762,
+      "bytes": 239229
+    },
+    {
+      "filename": "predictions_experiment_pretrained_5prompts_mimic_test_100pct_seed42.csv",
+      "sha256": "e3963b2c94f3041fa73e2f962316ccf20669abf06736547b9562c0661d967e87",
+      "matches_member_a_reference": true,
+      "domain": "mimic",
+      "method": "pretrained_5prompts",
+      "rows": 206,
+      "bytes": 74669
+    }
+  ],
+  "shared_metrics_script_sha256": "21798fdc01107e61a64651f6b29ee3eeb1cc2eb4528610679d3b8b6f66ff5b33",
+  "max_abs_difference_from_step1_report": 0.0,
+  "sklearn": "1.6.1",
+  "pandas": "2.3.3",
+  "domain_pair_counts": [
+    {
+      "domain": "mimic",
+      "evaluable_patients": 206,
+      "valid_label_pairs": 381,
+      "corrected_labels": 57,
+      "regressed_labels": 80,
+      "patients_with_correction": 46,
+      "patients_with_regression": 66,
+      "patients_with_both_correction_and_regression": 17
+    },
+    {
+      "domain": "chexpert",
+      "evaluable_patients": 762,
+      "valid_label_pairs": 1339,
+      "corrected_labels": 200,
+      "regressed_labels": 208,
+      "patients_with_correction": 185,
+      "patients_with_regression": 180,
+      "patients_with_both_correction_and_regression": 34
+    }
+  ],
+  "selected_case_count": 5,
+  "selected_cases_by_domain": {
+    "mimic": 2,
+    "chexpert": 3
+  },
+  "case_selection_policy": "2 MIMIC + 3 CheXpert; disease diversity within domain, then descending minimum threshold margin, sample_id, class_name; unique patients",
+  "evaluation_script_sha256": "5666abe6288e2e749a2cfb2797d987a440659ff256095898dd9a202dfff27306",
+  "max_selected_case_distance_from_threshold": 0.0007043199999999805
+}

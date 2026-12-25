@@ -1,0 +1,163 @@
+[
+  {
+    "index": 1,
+    "started": "2026-12-25T16:36:39.180+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/evaluate_predictions.py",
+      "--predictions",
+      "step2/member_b/private/step1_inputs",
+      "--resources",
+      "../step0交接资源"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/evaluate_predictions.py --predictions step2/member_b/private/step1_inputs --resources ../step0交接资源 | tee \"$log\"",
+    "output": "Formal predictions: 4 CSVs. 10 checks passed.\nTables: macro_summary=4, macro_changes=2, class_summary=20, class_changes=10, transfer_summary=8, five_method_summary=20\nmimic     patients=206 labels=381 corrected=57 regressed=80\nchexpert  patients=762 labels=1339 corrected=200 regressed=208\nSelected private cases: 5\nMax absolute metric difference vs Step 1: 0.0\n",
+    "exit_code": 0,
+    "elapsed_seconds": 7.784,
+    "capture": "macOS Terminal window",
+    "screenshot": "01_命令与结果.png",
+    "screenshot_pixels": [
+      1150,
+      243
+    ],
+    "screenshot_sha256": "92170364bb9594fca1c5547c17eae2d34bed40f236faca6dcf9be1967af087f8"
+  },
+  {
+    "index": 2,
+    "started": "2026-12-25T16:39:28.157+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/prepare_delivery.py",
+      "--stats"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/prepare_delivery.py --stats | tee \"$log\"",
+    "output": "Dataset statistics (from repository manifests):\n  domain split  images  patients  evaluable_images  excluded_images  valid_label_pairs\n   mimic train    4000      4000              1567             2433               3046\n   mimic  test     500       500               206              294                381\n   mimic   val     500       500               191              309                357\nchexpert  test    1000      1000               762              238               1339\n\nAll label partitions and masks verified. Saved 11 aggregate CSVs.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 1.241,
+    "capture": "macOS Terminal window",
+    "screenshot": "02_命令与结果.png",
+    "screenshot_pixels": [
+      907,
+      262
+    ],
+    "screenshot_sha256": "4eef80a9f2abeec8fb8f4d28676d75669d0f0c3660e81d9663130a915d4bf789"
+  },
+  {
+    "index": 3,
+    "started": "2026-12-25T16:39:32.132+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/prepare_delivery.py",
+      "--summary"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/prepare_delivery.py --summary | tee \"$log\"",
+    "output": "Formal input CSVs: 4; all SHA-256 match member A references\nMIMIC: 206 paired patients; CheXpert: 762 paired patients\nValidation checks: 10 passed\nMaximum absolute metric difference vs Step 1: 0.0\n\nMacro metrics (threshold=0.5; AP=average precision):\n  domain              method  macro_auc  macro_f1  macro_auprc\n   mimic          pretrained   0.486221  0.381907     0.607417\n   mimic pretrained_5prompts   0.405718  0.368591     0.559644\nchexpert          pretrained   0.335189  0.289188     0.561789\nchexpert pretrained_5prompts   0.397894  0.386639     0.558056\n\nPaired changes:\n  domain  evaluable_patients  valid_label_pairs  corrected_labels  regressed_labels\n   mimic                 206                381                57                80\nchexpert                 762               1339               200               208\n\nSelected private cases: 5 (MIMIC 2 / CheXpert 3)\nExecution: local CPU analysis; no model training or inference in this run.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 0.916,
+    "capture": "macOS Terminal window",
+    "screenshot": "03_命令与结果.png",
+    "screenshot_pixels": [
+      907,
+      452
+    ],
+    "screenshot_sha256": "c9d5cef3ba3f299c165e01091cfb590e2a9f6dcf874fb46bce9148478a0c466c"
+  },
+  {
+    "index": 4,
+    "started": "2026-12-25T16:38:16.443+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/supplement.py"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/supplement.py | tee \"$log\"",
+    "output": "macro_5: delta AUC +0.062706, 95% CI [-0.014133, +0.133169], 929 valid / 71 invalid out of 1000\nmacro_common_4: delta AUC +0.009024, 95% CI [-0.026716, +0.045137], 1000 valid / 0 invalid out of 1000\nMIMIC validation: 191 patients, 19 thresholds per class, ties resolved toward larger threshold.\npretrained thresholds [0.45, 0.45, 0.45, 0.45, 0.45]\npretrained_5prompts thresholds [0.45, 0.45, 0.45, 0.45, 0.45]\nmimic     pretrained            Macro F1  fixed=0.381907  adaptive=0.714333\nmimic     pretrained_5prompts   Macro F1  fixed=0.368591  adaptive=0.714333\nchexpert  pretrained            Macro F1  fixed=0.289188  adaptive=0.706063\nchexpert  pretrained_5prompts   Macro F1  fixed=0.386639  adaptive=0.706063\nFixed-threshold corrections retained after adaptation: 0 / 5\n",
+    "exit_code": 0,
+    "elapsed_seconds": 22.44,
+    "capture": "macOS Terminal window",
+    "screenshot": "04_命令与结果.png",
+    "screenshot_pixels": [
+      997,
+      319
+    ],
+    "screenshot_sha256": "f2b3ff2ca102324fe304ee0f8562962f0e4de2a380938dff3ff4d6f09943cf86"
+  },
+  {
+    "index": 5,
+    "started": "2026-12-25T16:44:00.810+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/frozen_drift.py"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/frozen_drift.py | tee \"$log\"",
+    "output": "Feature caches aligned to the four original test predictions.\nmimic     v  n=206  mean_cos=1.0000000000  max_abs=0\nmimic     q  n=206  mean_cos=0.3194098024  max_abs=0.00033750841\nmimic     z  n=206  mean_cos=0.9999999744  max_abs=0.00033750841\nchexpert  v  n=762  mean_cos=1.0000000000  max_abs=0\nchexpert  q  n=762  mean_cos=0.3862025688  max_abs=0.00035197642\nchexpert  z  n=762  mean_cos=0.9999999729  max_abs=0.00035197642\nBalanced SVD and PCA/t-SNE: 206 images per domain. Seed 42.\nSaved 180 class-distance rows and 12 spectral summaries.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 17.664,
+    "capture": "macOS Terminal window",
+    "screenshot": "05_命令与结果.png",
+    "screenshot_pixels": [
+      952,
+      300
+    ],
+    "screenshot_sha256": "d702a9758c011889693ee9820d019cbf832ba0193f95472718da629e6eef4ccc"
+  },
+  {
+    "index": 6,
+    "started": "2026-12-25T16:44:20.771+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/audit_supplement.py"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/audit_supplement.py | tee \"$log\"",
+    "output": "Frozen MedCLIP replay | CPU | batch 4 | seed 42 | clinical_v1\nSplit         Prompt   Inputs  Patients  Labels  Seconds   Max |dp|   Changed@0.5\nmimic_val     single     500       191     357    70.72         NA   NA\nmimic_val     five       500       191     357    64.84         NA   NA\nmimic_test    single     500       206     381    68.77   2.00e-07   0\nmimic_test    five       500       206     381    75.21   1.40e-07   0\nchexpert_test single    1000       762    1339    85.01   3.00e-07   0\nchexpert_test five      1000       762    1339   113.90   1.40e-07   0\nFormal test probability comparisons: 9680, max |dp|=3e-07.\nAll decision changes: 0. Changes among valid labels: 0.\nVerified: 30 replay artifacts, 4 official inputs, 1,000 paired draws, 5 cases.\nAdaptive F1 equals the all-positive baseline in all 20 disease comparisons.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 0.129,
+    "capture": "macOS Terminal window",
+    "screenshot": "06_命令与结果.png",
+    "screenshot_pixels": [
+      970,
+      357
+    ],
+    "screenshot_sha256": "63a4a6f850c6935c9008ed56204a60fd4eaca910c8b4394f77437d6125d31d98"
+  },
+  {
+    "index": 7,
+    "started": "2026-12-25T16:37:30.483+08:00",
+    "command": [
+      ".venv/bin/python",
+      "step2/member_b/review_regressions.py"
+    ],
+    "shell_command": ".venv/bin/python step2/member_b/review_regressions.py | tee \"$log\"",
+    "output": "CheXpert: 208 regressions across 5 classes.\nVerified 5 additional patients and 5 images. 50 probability rows held locally.\nSelected regressions: 3 false positives, 2 false negatives.\nViews: AP=4, PA=1.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 3.806,
+    "capture": "macOS Terminal window",
+    "screenshot": "07_命令与结果.png",
+    "screenshot_pixels": [
+      934,
+      186
+    ],
+    "screenshot_sha256": "0fe44a64bc919e8807eea570ac1716cc193e6a76ed372103635356fcc1ab2351"
+  },
+  {
+    "index": 8,
+    "started": "2026-12-25T16:35:16.138+08:00",
+    "command": [
+      "step2/member_b/private/val_work/.venv/bin/python",
+      "-u",
+      "-B",
+      "step2/member_b/reproduce_frozen.py",
+      "--brief"
+    ],
+    "shell_command": "step2/member_b/private/val_work/.venv/bin/python -u -B step2/member_b/reproduce_frozen.py --brief 2>\"$log.err\" | tee \"$log\"",
+    "output": "MedCLIP | cpu | batch=4 | seed=42 | torch=2.6.0\nsmoke_pretrained  n=18  max probability error=1.20e-07\nsmoke_pretrained_5prompts  n=18  max probability error=1.00e-07\nmimic_val  pretrained           n=191  labels= 357  max|dp|=      NA  70.72s\nmimic_val  pretrained_5prompts  n=191  labels= 357  max|dp|=      NA  64.84s\nfeature_check_mimic_val  max|dv|=0.00e+00  within tolerance=True\nmimic_test pretrained           n=206  labels= 381  max|dp|=2.00e-07  68.77s\nmimic_test pretrained_5prompts  n=206  labels= 381  max|dp|=1.40e-07  75.21s\nfeature_check_mimic_test  max|dv|=0.00e+00  within tolerance=True\nchexpert_test pretrained           n=762  labels=1339  max|dp|=3.00e-07  85.01s\nchexpert_test pretrained_5prompts  n=762  labels=1339  max|dp|=1.40e-07  113.90s\nfeature_check_chexpert_test  max|dv|=0.00e+00  within tolerance=True\n6 completed runs. Audit status: passed.\n",
+    "exit_code": 0,
+    "elapsed_seconds": 521.04,
+    "capture": "macOS Terminal window",
+    "screenshot": "08_命令与结果.png",
+    "screenshot_pixels": [
+      1078,
+      357
+    ],
+    "screenshot_sha256": "a8936dcf7592ce92241c6df9108f1824329b89252bbd50a3f47fcc76574d7856"
+  }
+]

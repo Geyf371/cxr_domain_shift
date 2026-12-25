@@ -1,0 +1,9 @@
+domain,split,view_position,images
+mimic,train,PA,2332
+mimic,train,AP,1668
+mimic,test,PA,293
+mimic,test,AP,207
+mimic,val,PA,303
+mimic,val,AP,197
+chexpert,test,AP,788
+chexpert,test,PA,212

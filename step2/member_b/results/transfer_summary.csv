@@ -1,0 +1,9 @@
+method,metric,class_scope,source_valid_classes,target_valid_classes,source,target,source_minus_target
+pretrained,macro_auc,official_available_classes,4,5,0.4862214156329202,0.3351885111854248,0.1510329044474954
+pretrained,macro_f1,official_available_classes,5,5,0.38190691667422094,0.28918809020328096,0.09271882647093999
+pretrained,macro_auprc,official_available_classes,5,5,0.6074169673863387,0.5617886203652518,0.04562834702108687
+pretrained,macro_auc,same_common_classes,4,4,0.4862214156329202,0.41018646713913093,0.07603494849378928
+pretrained_5prompts,macro_auc,official_available_classes,4,5,0.4057183712015297,0.397894172129146,0.007824199072383686
+pretrained_5prompts,macro_f1,official_available_classes,5,5,0.36859101371458536,0.38663923364978237,-0.018048219935197007
+pretrained_5prompts,macro_auprc,official_available_classes,5,5,0.5596441494553251,0.5580559403769321,0.001588209078393077
+pretrained_5prompts,macro_auc,same_common_classes,4,4,0.4057183712015297,0.41921036526495215,-0.013491994063422441

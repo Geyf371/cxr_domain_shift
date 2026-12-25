@@ -1,0 +1,4 @@
+# Exported figures and the printable report are generated assets.
+*.pdf binary
+*.svg -diff
+*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "checked": [
+    {
+      "run": "mimic_val_pretrained",
+      "rows": 191,
+      "label_pairs": 357,
+      "artifact_identity": "pass"
+    },
+    {
+      "run": "mimic_val_pretrained_5prompts",
+      "rows": 191,
+      "label_pairs": 357,
+      "artifact_identity": "pass"
+    },
+    {
+      "run": "mimic_test_pretrained",
+      "rows": 206,
+      "label_pairs": 381,
+      "artifact_identity": "pass",
+      "metric_change_replay_minus_official": {
+        "macro_auc": 0.0,
+        "macro_f1": 0.0,
+        "macro_auprc": 0.0
+      },
+      "probability_check": {
+        "reference": "predictions_experiment_pretrained_mimic_test_100pct_seed42.csv",
+        "reference_sha256": "191ecc92ea77e3544572f8c3e383b24fad77f7cde8e14bcb54537e41b1936e14",
+        "rows": 206,
+        "compared_values": 1030,
+        "exact_probability_values": 673,
+        "max_abs_probability_difference": 1.9999999989472883e-07,
+        "mean_abs_probability_difference": 2.3155339806086882e-08,
+        "max_abs_logit_difference": 7.953999999999687e-07,
+        "threshold_disagreements": 0,
+        "valid_threshold_disagreements": 0
+      }
+    },
+    {
+      "run": "mimic_test_pretrained_5prompts",
+      "rows": 206,
+      "label_pairs": 381,
+      "artifact_identity": "pass",
+      "metric_change_replay_minus_official": {
+        "macro_auc": 0.0,
+        "macro_f1": 0.0,
+        "macro_auprc": 0.0
+      },
+      "probability_check": {
+        "reference": "predictions_experiment_pretrained_5prompts_mimic_test_100pct_seed42.csv",
+        "reference_sha256": "e3963b2c94f3041fa73e2f962316ccf20669abf06736547b9562c0661d967e87",
+        "rows": 206,
+        "compared_values": 1030,
+        "exact_probability_values": 783,
+        "max_abs_probability_difference": 1.4000000003733248e-07,
+        "mean_abs_probability_difference": 1.4951456311271233e-08,
+        "max_abs_logit_difference": 3.776999999999947e-07,
+        "threshold_disagreements": 0,
+        "valid_threshold_disagreements": 0
+      }
+    },
+    {
+      "run": "chexpert_test_pretrained",
+      "rows": 762,
+      "label_pairs": 1339,
+      "artifact_identity": "pass",
+      "metric_change_replay_minus_official": {
+        "macro_auc": -3.817772356418114e-05,
+        "macro_f1": 0.0,
+        "macro_auprc": -5.961465818027367e-05
+      },
+      "probability_check": {
+        "reference": "predictions_experiment_pretrained_chexpert_test_100pct_seed42.csv",
+        "reference_sha256": "23002f394b1d5fd2aaee53f2cae245218aa32904ebf0c69792cda8f5a86f0841",
+        "rows": 762,
+        "compared_values": 3810,
+        "exact_probability_values": 2346,
+        "max_abs_probability_difference": 3.000000000086267e-07,
+        "mean_abs_probability_difference": 2.7238845144560347e-08,
+        "max_abs_logit_difference": 1.1931000000000615e-06,
+        "threshold_disagreements": 0,
+        "valid_threshold_disagreements": 0
+      }
+    },
+    {
+      "run": "chexpert_test_pretrained_5prompts",
+      "rows": 762,
+      "label_pairs": 1339,
+      "artifact_identity": "pass",
+      "metric_change_replay_minus_official": {
+        "macro_auc": -1.3506243078054148e-05,
+        "macro_f1": 0.0,
+        "macro_auprc": -4.112994676841453e-05
+      },
+      "probability_check": {
+        "reference": "predictions_experiment_pretrained_5prompts_chexpert_test_100pct_seed42.csv",
+        "reference_sha256": "79364fe85c681761a8d619d41bf8e6337d2d8025d2b7fa7fbdf87c0884814e28",
+        "rows": 762,
+        "compared_values": 3810,
+        "exact_probability_values": 2882,
+        "max_abs_probability_difference": 1.4000000003733248e-07,
+        "mean_abs_probability_difference": 1.4952755905261376e-08,
+        "max_abs_logit_difference": 4.374900000000438e-07,
+        "threshold_disagreements": 0,
+        "valid_threshold_disagreements": 0
+      }
+    }
+  ]
+}

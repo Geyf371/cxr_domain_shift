@@ -1,0 +1,13 @@
+Started: 2026-12-25T16:36:39.180+08:00
+Command: .venv/bin/python step2/member_b/evaluate_predictions.py --predictions step2/member_b/private/step1_inputs --resources ../step0交接资源 | tee "$log"
+
+Formal predictions: 4 CSVs. 10 checks passed.
+Tables: macro_summary=4, macro_changes=2, class_summary=20, class_changes=10, transfer_summary=8, five_method_summary=20
+mimic     patients=206 labels=381 corrected=57 regressed=80
+chexpert  patients=762 labels=1339 corrected=200 regressed=208
+Selected private cases: 5
+Max absolute metric difference vs Step 1: 0.0
+
+Exit: 0
+Elapsed: 7.784 s
+Screenshot SHA-256: 92170364bb9594fca1c5547c17eae2d34bed40f236faca6dcf9be1967af087f8

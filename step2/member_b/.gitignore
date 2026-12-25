@@ -1,0 +1,12 @@
+private/
+aggregate_only/
+__pycache__/
+node_modules/
+*.inspect.ndjson
+B实验交付包.zip
+*.drawio.dtmp
+/B实验交付包/
+/接手检查.md
+# Local archive includes copies of the source already at the project root.
+/deliverables/复现代码/
+/deliverables/文件校验.sha256

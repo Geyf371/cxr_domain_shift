@@ -1,0 +1,37 @@
+method,feature,class_name,source_n,target_n,centroid_l2,covariance_frobenius
+pretrained,v,All,206,762,0.055698415425338606,0.00796484089612315
+pretrained,v,Atelectasis,61,161,0.06708853261078217,NA
+pretrained,v,Cardiomegaly,71,89,0.054752698032562365,NA
+pretrained,v,Consolidation,13,52,0.061175517545056436,NA
+pretrained,v,Edema,28,197,0.08206316177894037,NA
+pretrained,v,Pleural Effusion,48,249,0.05816367503406955,NA
+pretrained,q,All,206,762,6.27975516755745e-05,9.467999691421165e-09
+pretrained,q,Atelectasis,61,161,4.892756166129713e-05,NA
+pretrained,q,Cardiomegaly,71,89,2.4149810115364225e-05,NA
+pretrained,q,Consolidation,13,52,7.96785363459698e-05,NA
+pretrained,q,Edema,28,197,0.00014408545821108744,NA
+pretrained,q,Pleural Effusion,48,249,8.464172425333965e-05,NA
+pretrained,z,All,206,762,0.05569845082608756,0.007964853526521716
+pretrained,z,Atelectasis,61,161,0.06708855045217679,NA
+pretrained,z,Cardiomegaly,71,89,0.054752703358448764,NA
+pretrained,z,Consolidation,13,52,0.061175569434004144,NA
+pretrained,z,Edema,28,197,0.08206328827055255,NA
+pretrained,z,Pleural Effusion,48,249,0.05816373662077024,NA
+pretrained_5prompts,v,All,206,762,0.055698415425338606,0.00796484089612315
+pretrained_5prompts,v,Atelectasis,61,161,0.06708853261078217,NA
+pretrained_5prompts,v,Cardiomegaly,71,89,0.054752698032562365,NA
+pretrained_5prompts,v,Consolidation,13,52,0.061175517545056436,NA
+pretrained_5prompts,v,Edema,28,197,0.08206316177894037,NA
+pretrained_5prompts,v,Pleural Effusion,48,249,0.05816367503406955,NA
+pretrained_5prompts,q,All,206,762,4.306123654960753e-05,5.6541051381211844e-09
+pretrained_5prompts,q,Atelectasis,61,161,6.050667331830554e-05,NA
+pretrained_5prompts,q,Cardiomegaly,71,89,2.72908562363558e-05,NA
+pretrained_5prompts,q,Consolidation,13,52,3.563119346870058e-05,NA
+pretrained_5prompts,q,Edema,28,197,7.250347101148903e-05,NA
+pretrained_5prompts,q,Pleural Effusion,48,249,4.76281847992768e-05,NA
+pretrained_5prompts,z,All,206,762,0.055698432070963096,0.007964844821543138
+pretrained_5prompts,z,Atelectasis,61,161,0.06708855989604709,NA
+pretrained_5prompts,z,Cardiomegaly,71,89,0.05475270483396955,NA
+pretrained_5prompts,z,Consolidation,13,52,0.06117552792160813,NA
+pretrained_5prompts,z,Edema,28,197,0.08206319380763735,NA
+pretrained_5prompts,z,Pleural Effusion,48,249,0.058163694534587744,NA

@@ -1,0 +1,19 @@
+Started: 2026-12-25T16:44:20.771+08:00
+Command: .venv/bin/python step2/member_b/audit_supplement.py | tee "$log"
+
+Frozen MedCLIP replay | CPU | batch 4 | seed 42 | clinical_v1
+Split         Prompt   Inputs  Patients  Labels  Seconds   Max |dp|   Changed@0.5
+mimic_val     single     500       191     357    70.72         NA   NA
+mimic_val     five       500       191     357    64.84         NA   NA
+mimic_test    single     500       206     381    68.77   2.00e-07   0
+mimic_test    five       500       206     381    75.21   1.40e-07   0
+chexpert_test single    1000       762    1339    85.01   3.00e-07   0
+chexpert_test five      1000       762    1339   113.90   1.40e-07   0
+Formal test probability comparisons: 9680, max |dp|=3e-07.
+All decision changes: 0. Changes among valid labels: 0.
+Verified: 30 replay artifacts, 4 official inputs, 1,000 paired draws, 5 cases.
+Adaptive F1 equals the all-positive baseline in all 20 disease comparisons.
+
+Exit: 0
+Elapsed: 0.129 s
+Screenshot SHA-256: 63a4a6f850c6935c9008ed56204a60fd4eaca910c8b4394f77437d6125d31d98

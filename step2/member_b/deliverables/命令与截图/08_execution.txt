@@ -1,0 +1,20 @@
+Started: 2026-12-25T16:35:16.138+08:00
+Command: step2/member_b/private/val_work/.venv/bin/python -u -B step2/member_b/reproduce_frozen.py --brief 2>"$log.err" | tee "$log"
+
+MedCLIP | cpu | batch=4 | seed=42 | torch=2.6.0
+smoke_pretrained  n=18  max probability error=1.20e-07
+smoke_pretrained_5prompts  n=18  max probability error=1.00e-07
+mimic_val  pretrained           n=191  labels= 357  max|dp|=      NA  70.72s
+mimic_val  pretrained_5prompts  n=191  labels= 357  max|dp|=      NA  64.84s
+feature_check_mimic_val  max|dv|=0.00e+00  within tolerance=True
+mimic_test pretrained           n=206  labels= 381  max|dp|=2.00e-07  68.77s
+mimic_test pretrained_5prompts  n=206  labels= 381  max|dp|=1.40e-07  75.21s
+feature_check_mimic_test  max|dv|=0.00e+00  within tolerance=True
+chexpert_test pretrained           n=762  labels=1339  max|dp|=3.00e-07  85.01s
+chexpert_test pretrained_5prompts  n=762  labels=1339  max|dp|=1.40e-07  113.90s
+feature_check_chexpert_test  max|dv|=0.00e+00  within tolerance=True
+6 completed runs. Audit status: passed.
+
+Exit: 0
+Elapsed: 521.04 s
+Screenshot SHA-256: a8936dcf7592ce92241c6df9108f1824329b89252bbd50a3f47fcc76574d7856

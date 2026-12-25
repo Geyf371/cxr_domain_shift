@@ -1,0 +1,11 @@
+method,class_name,threshold,val_f1,val_valid,val_positive,val_negative,tied_optima
+pretrained,Atelectasis,0.45,1.0,67,67,0,9
+pretrained,Cardiomegaly,0.45,0.7746478873239436,87,55,32,9
+pretrained,Consolidation,0.45,0.625,33,15,18,9
+pretrained,Edema,0.45,0.6336633663366337,69,32,37,9
+pretrained,Pleural Effusion,0.45,0.7375,101,59,42,9
+pretrained_5prompts,Atelectasis,0.45,1.0,67,67,0,9
+pretrained_5prompts,Cardiomegaly,0.45,0.7746478873239436,87,55,32,9
+pretrained_5prompts,Consolidation,0.45,0.625,33,15,18,9
+pretrained_5prompts,Edema,0.45,0.6336633663366337,69,32,37,9
+pretrained_5prompts,Pleural Effusion,0.45,0.7375,101,59,42,9

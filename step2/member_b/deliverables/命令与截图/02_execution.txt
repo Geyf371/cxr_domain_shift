@@ -1,0 +1,15 @@
+Started: 2026-12-25T16:39:28.157+08:00
+Command: .venv/bin/python step2/member_b/prepare_delivery.py --stats | tee "$log"
+
+Dataset statistics (from repository manifests):
+  domain split  images  patients  evaluable_images  excluded_images  valid_label_pairs
+   mimic train    4000      4000              1567             2433               3046
+   mimic  test     500       500               206              294                381
+   mimic   val     500       500               191              309                357
+chexpert  test    1000      1000               762              238               1339
+
+All label partitions and masks verified. Saved 11 aggregate CSVs.
+
+Exit: 0
+Elapsed: 1.241 s
+Screenshot SHA-256: 4eef80a9f2abeec8fb8f4d28676d75669d0f0c3660e81d9663130a915d4bf789

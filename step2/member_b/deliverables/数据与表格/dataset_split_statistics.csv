@@ -1,0 +1,5 @@
+domain,split,images,patients,evaluable_images,excluded_images,valid_label_pairs
+mimic,train,4000,4000,1567,2433,3046
+mimic,test,500,500,206,294,381
+mimic,val,500,500,191,309,357
+chexpert,test,1000,1000,762,238,1339

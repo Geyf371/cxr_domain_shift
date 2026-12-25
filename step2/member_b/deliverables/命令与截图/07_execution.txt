@@ -1,0 +1,11 @@
+Started: 2026-12-25T16:37:30.483+08:00
+Command: .venv/bin/python step2/member_b/review_regressions.py | tee "$log"
+
+CheXpert: 208 regressions across 5 classes.
+Verified 5 additional patients and 5 images. 50 probability rows held locally.
+Selected regressions: 3 false positives, 2 false negatives.
+Views: AP=4, PA=1.
+
+Exit: 0
+Elapsed: 3.806 s
+Screenshot SHA-256: 0fe44a64bc919e8807eea570ac1716cc193e6a76ed372103635356fcc1ab2351

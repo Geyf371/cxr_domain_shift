@@ -1,0 +1,16 @@
+Started: 2026-12-25T16:44:00.810+08:00
+Command: .venv/bin/python step2/member_b/frozen_drift.py | tee "$log"
+
+Feature caches aligned to the four original test predictions.
+mimic     v  n=206  mean_cos=1.0000000000  max_abs=0
+mimic     q  n=206  mean_cos=0.3194098024  max_abs=0.00033750841
+mimic     z  n=206  mean_cos=0.9999999744  max_abs=0.00033750841
+chexpert  v  n=762  mean_cos=1.0000000000  max_abs=0
+chexpert  q  n=762  mean_cos=0.3862025688  max_abs=0.00035197642
+chexpert  z  n=762  mean_cos=0.9999999729  max_abs=0.00035197642
+Balanced SVD and PCA/t-SNE: 206 images per domain. Seed 42.
+Saved 180 class-distance rows and 12 spectral summaries.
+
+Exit: 0
+Elapsed: 17.664 s
+Screenshot SHA-256: d702a9758c011889693ee9820d019cbf832ba0193f95472718da629e6eef4ccc

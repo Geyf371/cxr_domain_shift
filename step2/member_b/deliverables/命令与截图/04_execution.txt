@@ -1,0 +1,17 @@
+Started: 2026-12-25T16:38:16.443+08:00
+Command: .venv/bin/python step2/member_b/supplement.py | tee "$log"
+
+macro_5: delta AUC +0.062706, 95% CI [-0.014133, +0.133169], 929 valid / 71 invalid out of 1000
+macro_common_4: delta AUC +0.009024, 95% CI [-0.026716, +0.045137], 1000 valid / 0 invalid out of 1000
+MIMIC validation: 191 patients, 19 thresholds per class, ties resolved toward larger threshold.
+pretrained thresholds [0.45, 0.45, 0.45, 0.45, 0.45]
+pretrained_5prompts thresholds [0.45, 0.45, 0.45, 0.45, 0.45]
+mimic     pretrained            Macro F1  fixed=0.381907  adaptive=0.714333
+mimic     pretrained_5prompts   Macro F1  fixed=0.368591  adaptive=0.714333
+chexpert  pretrained            Macro F1  fixed=0.289188  adaptive=0.706063
+chexpert  pretrained_5prompts   Macro F1  fixed=0.386639  adaptive=0.706063
+Fixed-threshold corrections retained after adaptation: 0 / 5
+
+Exit: 0
+Elapsed: 22.44 s
+Screenshot SHA-256: f2b3ff2ca102324fe304ee0f8562962f0e4de2a380938dff3ff4d6f09943cf86

@@ -1,0 +1,26 @@
+Started: 2026-12-25T16:39:32.132+08:00
+Command: .venv/bin/python step2/member_b/prepare_delivery.py --summary | tee "$log"
+
+Formal input CSVs: 4; all SHA-256 match member A references
+MIMIC: 206 paired patients; CheXpert: 762 paired patients
+Validation checks: 10 passed
+Maximum absolute metric difference vs Step 1: 0.0
+
+Macro metrics (threshold=0.5; AP=average precision):
+  domain              method  macro_auc  macro_f1  macro_auprc
+   mimic          pretrained   0.486221  0.381907     0.607417
+   mimic pretrained_5prompts   0.405718  0.368591     0.559644
+chexpert          pretrained   0.335189  0.289188     0.561789
+chexpert pretrained_5prompts   0.397894  0.386639     0.558056
+
+Paired changes:
+  domain  evaluable_patients  valid_label_pairs  corrected_labels  regressed_labels
+   mimic                 206                381                57                80
+chexpert                 762               1339               200               208
+
+Selected private cases: 5 (MIMIC 2 / CheXpert 3)
+Execution: local CPU analysis; no model training or inference in this run.
+
+Exit: 0
+Elapsed: 0.916 s
+Screenshot SHA-256: c9d5cef3ba3f299c165e01091cfb590e2a9f6dcf874fb46bce9148478a0c466c

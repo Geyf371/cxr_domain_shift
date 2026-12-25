@@ -1,0 +1,11 @@
+domain,class_name,valid_labels,both_correct,single_wrong_five_correct,single_correct_five_wrong,both_wrong
+mimic,Atelectasis,61,4,12,6,39
+mimic,Cardiomegaly,111,49,14,20,28
+mimic,Consolidation,29,7,6,6,10
+mimic,Edema,74,18,13,22,21
+mimic,Pleural Effusion,106,25,12,26,43
+chexpert,Atelectasis,164,7,76,2,79
+chexpert,Cardiomegaly,162,59,24,35,44
+chexpert,Consolidation,233,93,26,59,55
+chexpert,Edema,318,80,18,55,165
+chexpert,Pleural Effusion,462,123,56,57,226

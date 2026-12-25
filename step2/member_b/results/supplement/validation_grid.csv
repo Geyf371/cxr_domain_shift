@@ -1,0 +1,191 @@
+method,class_name,threshold,val_f1,selected
+pretrained,Atelectasis,0.05,1.0,False
+pretrained,Atelectasis,0.1,1.0,False
+pretrained,Atelectasis,0.15,1.0,False
+pretrained,Atelectasis,0.2,1.0,False
+pretrained,Atelectasis,0.25,1.0,False
+pretrained,Atelectasis,0.3,1.0,False
+pretrained,Atelectasis,0.35,1.0,False
+pretrained,Atelectasis,0.4,1.0,False
+pretrained,Atelectasis,0.45,1.0,True
+pretrained,Atelectasis,0.5,0.345679012345679,False
+pretrained,Atelectasis,0.55,0.0,False
+pretrained,Atelectasis,0.6,0.0,False
+pretrained,Atelectasis,0.65,0.0,False
+pretrained,Atelectasis,0.7,0.0,False
+pretrained,Atelectasis,0.75,0.0,False
+pretrained,Atelectasis,0.8,0.0,False
+pretrained,Atelectasis,0.85,0.0,False
+pretrained,Atelectasis,0.9,0.0,False
+pretrained,Atelectasis,0.95,0.0,False
+pretrained,Cardiomegaly,0.05,0.7746478873239436,False
+pretrained,Cardiomegaly,0.1,0.7746478873239436,False
+pretrained,Cardiomegaly,0.15,0.7746478873239436,False
+pretrained,Cardiomegaly,0.2,0.7746478873239436,False
+pretrained,Cardiomegaly,0.25,0.7746478873239436,False
+pretrained,Cardiomegaly,0.3,0.7746478873239436,False
+pretrained,Cardiomegaly,0.35,0.7746478873239436,False
+pretrained,Cardiomegaly,0.4,0.7746478873239436,False
+pretrained,Cardiomegaly,0.45,0.7746478873239436,True
+pretrained,Cardiomegaly,0.5,0.5555555555555556,False
+pretrained,Cardiomegaly,0.55,0.0,False
+pretrained,Cardiomegaly,0.6,0.0,False
+pretrained,Cardiomegaly,0.65,0.0,False
+pretrained,Cardiomegaly,0.7,0.0,False
+pretrained,Cardiomegaly,0.75,0.0,False
+pretrained,Cardiomegaly,0.8,0.0,False
+pretrained,Cardiomegaly,0.85,0.0,False
+pretrained,Cardiomegaly,0.9,0.0,False
+pretrained,Cardiomegaly,0.95,0.0,False
+pretrained,Consolidation,0.05,0.625,False
+pretrained,Consolidation,0.1,0.625,False
+pretrained,Consolidation,0.15,0.625,False
+pretrained,Consolidation,0.2,0.625,False
+pretrained,Consolidation,0.25,0.625,False
+pretrained,Consolidation,0.3,0.625,False
+pretrained,Consolidation,0.35,0.625,False
+pretrained,Consolidation,0.4,0.625,False
+pretrained,Consolidation,0.45,0.625,True
+pretrained,Consolidation,0.5,0.45161290322580644,False
+pretrained,Consolidation,0.55,0.0,False
+pretrained,Consolidation,0.6,0.0,False
+pretrained,Consolidation,0.65,0.0,False
+pretrained,Consolidation,0.7,0.0,False
+pretrained,Consolidation,0.75,0.0,False
+pretrained,Consolidation,0.8,0.0,False
+pretrained,Consolidation,0.85,0.0,False
+pretrained,Consolidation,0.9,0.0,False
+pretrained,Consolidation,0.95,0.0,False
+pretrained,Edema,0.05,0.6336633663366337,False
+pretrained,Edema,0.1,0.6336633663366337,False
+pretrained,Edema,0.15,0.6336633663366337,False
+pretrained,Edema,0.2,0.6336633663366337,False
+pretrained,Edema,0.25,0.6336633663366337,False
+pretrained,Edema,0.3,0.6336633663366337,False
+pretrained,Edema,0.35,0.6336633663366337,False
+pretrained,Edema,0.4,0.6336633663366337,False
+pretrained,Edema,0.45,0.6336633663366337,True
+pretrained,Edema,0.5,0.5666666666666667,False
+pretrained,Edema,0.55,0.0,False
+pretrained,Edema,0.6,0.0,False
+pretrained,Edema,0.65,0.0,False
+pretrained,Edema,0.7,0.0,False
+pretrained,Edema,0.75,0.0,False
+pretrained,Edema,0.8,0.0,False
+pretrained,Edema,0.85,0.0,False
+pretrained,Edema,0.9,0.0,False
+pretrained,Edema,0.95,0.0,False
+pretrained,Pleural Effusion,0.05,0.7375,False
+pretrained,Pleural Effusion,0.1,0.7375,False
+pretrained,Pleural Effusion,0.15,0.7375,False
+pretrained,Pleural Effusion,0.2,0.7375,False
+pretrained,Pleural Effusion,0.25,0.7375,False
+pretrained,Pleural Effusion,0.3,0.7375,False
+pretrained,Pleural Effusion,0.35,0.7375,False
+pretrained,Pleural Effusion,0.4,0.7375,False
+pretrained,Pleural Effusion,0.45,0.7375,True
+pretrained,Pleural Effusion,0.5,0.3877551020408163,False
+pretrained,Pleural Effusion,0.55,0.0,False
+pretrained,Pleural Effusion,0.6,0.0,False
+pretrained,Pleural Effusion,0.65,0.0,False
+pretrained,Pleural Effusion,0.7,0.0,False
+pretrained,Pleural Effusion,0.75,0.0,False
+pretrained,Pleural Effusion,0.8,0.0,False
+pretrained,Pleural Effusion,0.85,0.0,False
+pretrained,Pleural Effusion,0.9,0.0,False
+pretrained,Pleural Effusion,0.95,0.0,False
+pretrained_5prompts,Atelectasis,0.05,1.0,False
+pretrained_5prompts,Atelectasis,0.1,1.0,False
+pretrained_5prompts,Atelectasis,0.15,1.0,False
+pretrained_5prompts,Atelectasis,0.2,1.0,False
+pretrained_5prompts,Atelectasis,0.25,1.0,False
+pretrained_5prompts,Atelectasis,0.3,1.0,False
+pretrained_5prompts,Atelectasis,0.35,1.0,False
+pretrained_5prompts,Atelectasis,0.4,1.0,False
+pretrained_5prompts,Atelectasis,0.45,1.0,True
+pretrained_5prompts,Atelectasis,0.5,0.3855421686746988,False
+pretrained_5prompts,Atelectasis,0.55,0.0,False
+pretrained_5prompts,Atelectasis,0.6,0.0,False
+pretrained_5prompts,Atelectasis,0.65,0.0,False
+pretrained_5prompts,Atelectasis,0.7,0.0,False
+pretrained_5prompts,Atelectasis,0.75,0.0,False
+pretrained_5prompts,Atelectasis,0.8,0.0,False
+pretrained_5prompts,Atelectasis,0.85,0.0,False
+pretrained_5prompts,Atelectasis,0.9,0.0,False
+pretrained_5prompts,Atelectasis,0.95,0.0,False
+pretrained_5prompts,Cardiomegaly,0.05,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.1,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.15,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.2,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.25,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.3,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.35,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.4,0.7746478873239436,False
+pretrained_5prompts,Cardiomegaly,0.45,0.7746478873239436,True
+pretrained_5prompts,Cardiomegaly,0.5,0.5660377358490566,False
+pretrained_5prompts,Cardiomegaly,0.55,0.0,False
+pretrained_5prompts,Cardiomegaly,0.6,0.0,False
+pretrained_5prompts,Cardiomegaly,0.65,0.0,False
+pretrained_5prompts,Cardiomegaly,0.7,0.0,False
+pretrained_5prompts,Cardiomegaly,0.75,0.0,False
+pretrained_5prompts,Cardiomegaly,0.8,0.0,False
+pretrained_5prompts,Cardiomegaly,0.85,0.0,False
+pretrained_5prompts,Cardiomegaly,0.9,0.0,False
+pretrained_5prompts,Cardiomegaly,0.95,0.0,False
+pretrained_5prompts,Consolidation,0.05,0.625,False
+pretrained_5prompts,Consolidation,0.1,0.625,False
+pretrained_5prompts,Consolidation,0.15,0.625,False
+pretrained_5prompts,Consolidation,0.2,0.625,False
+pretrained_5prompts,Consolidation,0.25,0.625,False
+pretrained_5prompts,Consolidation,0.3,0.625,False
+pretrained_5prompts,Consolidation,0.35,0.625,False
+pretrained_5prompts,Consolidation,0.4,0.625,False
+pretrained_5prompts,Consolidation,0.45,0.625,True
+pretrained_5prompts,Consolidation,0.5,0.4864864864864865,False
+pretrained_5prompts,Consolidation,0.55,0.0,False
+pretrained_5prompts,Consolidation,0.6,0.0,False
+pretrained_5prompts,Consolidation,0.65,0.0,False
+pretrained_5prompts,Consolidation,0.7,0.0,False
+pretrained_5prompts,Consolidation,0.75,0.0,False
+pretrained_5prompts,Consolidation,0.8,0.0,False
+pretrained_5prompts,Consolidation,0.85,0.0,False
+pretrained_5prompts,Consolidation,0.9,0.0,False
+pretrained_5prompts,Consolidation,0.95,0.0,False
+pretrained_5prompts,Edema,0.05,0.6336633663366337,False
+pretrained_5prompts,Edema,0.1,0.6336633663366337,False
+pretrained_5prompts,Edema,0.15,0.6336633663366337,False
+pretrained_5prompts,Edema,0.2,0.6336633663366337,False
+pretrained_5prompts,Edema,0.25,0.6336633663366337,False
+pretrained_5prompts,Edema,0.3,0.6336633663366337,False
+pretrained_5prompts,Edema,0.35,0.6336633663366337,False
+pretrained_5prompts,Edema,0.4,0.6336633663366337,False
+pretrained_5prompts,Edema,0.45,0.6336633663366337,True
+pretrained_5prompts,Edema,0.5,0.3050847457627119,False
+pretrained_5prompts,Edema,0.55,0.0,False
+pretrained_5prompts,Edema,0.6,0.0,False
+pretrained_5prompts,Edema,0.65,0.0,False
+pretrained_5prompts,Edema,0.7,0.0,False
+pretrained_5prompts,Edema,0.75,0.0,False
+pretrained_5prompts,Edema,0.8,0.0,False
+pretrained_5prompts,Edema,0.85,0.0,False
+pretrained_5prompts,Edema,0.9,0.0,False
+pretrained_5prompts,Edema,0.95,0.0,False
+pretrained_5prompts,Pleural Effusion,0.05,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.1,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.15,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.2,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.25,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.3,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.35,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.4,0.7375,False
+pretrained_5prompts,Pleural Effusion,0.45,0.7375,True
+pretrained_5prompts,Pleural Effusion,0.5,0.2826086956521739,False
+pretrained_5prompts,Pleural Effusion,0.55,0.0,False
+pretrained_5prompts,Pleural Effusion,0.6,0.0,False
+pretrained_5prompts,Pleural Effusion,0.65,0.0,False
+pretrained_5prompts,Pleural Effusion,0.7,0.0,False
+pretrained_5prompts,Pleural Effusion,0.75,0.0,False
+pretrained_5prompts,Pleural Effusion,0.8,0.0,False
+pretrained_5prompts,Pleural Effusion,0.85,0.0,False
+pretrained_5prompts,Pleural Effusion,0.9,0.0,False
+pretrained_5prompts,Pleural Effusion,0.95,0.0,False

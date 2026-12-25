@@ -1,0 +1,15 @@
+{
+  "replays": 6,
+  "test_comparisons": 9680,
+  "max_abs_prob_diff": 3.000000000086267e-07,
+  "decision_changes": 0,
+  "valid_decision_changes": 0,
+  "all_positive_cells": 20,
+  "invalid_draws": 71,
+  "scripts": {
+    "supplement.py": "be545a849141206ecde6ad8c05252be4ed53229034107441e276f356415b278c",
+    "reproduce_frozen.py": "dd6063ff9ab579bb94353d4c462b965fb7d71072f12eee64d5665a8cb5942b04",
+    "frozen_drift.py": "9006c7a82e14f2f9cbf9602e717aeafea8281f2b0fe5a35bbdbc1c20b720057b",
+    "audit_supplement.py": "540d9e24c8a22f54acbcdf09151c0780293a331969ab22da1378051c692a469f"
+  }
+}

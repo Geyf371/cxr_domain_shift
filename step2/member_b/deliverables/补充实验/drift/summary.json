@@ -1,0 +1,793 @@
+{
+  "status": "validated",
+  "scope": "Frozen single vs five prompts only. Local CPU test replay, formal prediction comparison.",
+  "seed": 42,
+  "frozen_tolerance": 1e-05,
+  "balanced_per_domain": 206,
+  "feature_checks": [
+    {
+      "domain": "mimic",
+      "method": "pretrained",
+      "n": 206,
+      "file": "features_experiment_pretrained_mimic_test_100pct_seed42.npz",
+      "sha256": "ed9b96a017ba662d585adb1ea47edf9f731bcb681d709a5ea868df52adccfa81",
+      "max_abs_prob_diff_vs_official": 1.9999999989472883e-07,
+      "valid_threshold_disagreements": 0,
+      "weights_sha256": "07bf9f917ccce482ea30ec84e533a30c3ad395c424d3624f6b72edf8484f8126",
+      "prompt_set_version": "clinical_v1",
+      "max_abs_q_reconstruction_error": 7.325014617528245e-08
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained_5prompts",
+      "n": 206,
+      "file": "features_experiment_pretrained_5prompts_mimic_test_100pct_seed42.npz",
+      "sha256": "7fe44fbc42966dd8d8f4a17dad59416dadbaa1ad373c475b520065fe868ad5f2",
+      "max_abs_prob_diff_vs_official": 1.4000000003733248e-07,
+      "valid_threshold_disagreements": 0,
+      "weights_sha256": "07bf9f917ccce482ea30ec84e533a30c3ad395c424d3624f6b72edf8484f8126",
+      "prompt_set_version": "clinical_v1",
+      "max_abs_q_reconstruction_error": 2.5591389481182704e-08
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained",
+      "n": 762,
+      "file": "features_experiment_pretrained_chexpert_test_100pct_seed42.npz",
+      "sha256": "6cd7feff1c04e062fb8baa3423e7c7794d7833d5da269bf595d11f5aaaef750d",
+      "max_abs_prob_diff_vs_official": 3.000000000086267e-07,
+      "valid_threshold_disagreements": 0,
+      "weights_sha256": "07bf9f917ccce482ea30ec84e533a30c3ad395c424d3624f6b72edf8484f8126",
+      "prompt_set_version": "clinical_v1",
+      "max_abs_q_reconstruction_error": 7.774459320427935e-08
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained_5prompts",
+      "n": 762,
+      "file": "features_experiment_pretrained_5prompts_chexpert_test_100pct_seed42.npz",
+      "sha256": "c14973e25261b8172084aa08d49059283946521d4656fbf1f921a160ff79f2e3",
+      "max_abs_prob_diff_vs_official": 1.4000000003733248e-07,
+      "valid_threshold_disagreements": 0,
+      "weights_sha256": "07bf9f917ccce482ea30ec84e533a30c3ad395c424d3624f6b72edf8484f8126",
+      "prompt_set_version": "clinical_v1",
+      "max_abs_q_reconstruction_error": 4.491821171673162e-08
+    }
+  ],
+  "cohorts": [
+    {
+      "domain": "mimic",
+      "n": 206,
+      "multiple_positive_n": 51,
+      "multiple_positive_rate": 0.24757281553398058,
+      "no_observed_positive_n": 55
+    },
+    {
+      "domain": "chexpert",
+      "n": 762,
+      "multiple_positive_n": 200,
+      "multiple_positive_rate": 0.26246719160104987,
+      "no_observed_positive_n": 265
+    }
+  ],
+  "script_sha256": "9006c7a82e14f2f9cbf9602e717aeafea8281f2b0fe5a35bbdbc1c20b720057b",
+  "numpy": "2.0.2",
+  "sklearn": "1.6.1",
+  "protocol": {
+    "cosine": "Each image matched by full sample_id within its domain. SD uses ddof=0. Drift = 1 - cosine.",
+    "text": "Compare unit single-template text vectors with means of five unit vectors. Difference = positive minus negative. No image pairing between institutions.",
+    "classes": "Within: unordered distinct image pairs. Between: no common observed positive. Up to 200 positives per disease; comorbidity = at least two observed positives.",
+    "domain_gaps": "All valid images and all class-positive images. Euclidean distance of means; overall sample covariance difference (Frobenius, ddof=1).",
+    "svd": "Equal counts per domain, sorted sample_id then seeded sampling. Column-centered N x D, right singular vectors. Overlap = squared Frobenius norm of basis inner products / min(10,ranks). q has only 5 dimensions.",
+    "embedding": "Joint PCA(50) then t-SNE on v per method, perplexity 30. Marker for one observed positive, multiple positives or none. Do not interpret coordinate shifts across panels.",
+    "scale": "v is a unit vector. A small absolute change in q can rotate q substantially while leaving cosine similarity of z=[v,q] close to one.",
+    "caveat": "The frozen v comparison is an internal control. It cannot test LoRA or estimate a drift-performance correlation. At rank five the q overlap covers the whole space and must equal one."
+  },
+  "same_image": [
+    {
+      "domain": "mimic",
+      "feature": "v",
+      "n": 206,
+      "cosine_mean": 1.0,
+      "cosine_std": 7.696516715478404e-17,
+      "cosine_p05": 0.9999999999999998,
+      "cosine_p50": 1.0,
+      "cosine_p95": 1.0,
+      "drift_mean": 3.071976330273491e-17,
+      "drift_std": 7.056864103685e-17,
+      "drift_p95": 2.220446049250313e-16,
+      "drift_max": 2.220446049250313e-16,
+      "max_abs_diff": 0.0,
+      "mean_l2": 0.0
+    },
+    {
+      "domain": "mimic",
+      "feature": "q",
+      "n": 206,
+      "cosine_mean": 0.31940980235315275,
+      "cosine_std": 0.4792335948312653,
+      "cosine_p05": -0.6957633091638928,
+      "cosine_p50": 0.4300084213867537,
+      "cosine_p95": 0.9133346209394612,
+      "drift_mean": 0.6805901976468473,
+      "drift_std": 0.4792335948312653,
+      "drift_p95": 1.6957633091638928,
+      "drift_max": 1.9495585592333962,
+      "max_abs_diff": 0.0003375084124854766,
+      "mean_l2": 0.00021313676744234066
+    },
+    {
+      "domain": "mimic",
+      "feature": "z",
+      "n": 206,
+      "cosine_mean": 0.9999999744149557,
+      "cosine_std": 1.9147306302414718e-08,
+      "cosine_p05": 0.9999999410477558,
+      "cosine_p50": 0.9999999796762242,
+      "cosine_p95": 0.9999999939860279,
+      "drift_mean": 2.5585044355509047e-08,
+      "drift_std": 1.9147306302414718e-08,
+      "drift_p95": 5.8952244169629964e-08,
+      "drift_max": 1.2974539753685121e-07,
+      "max_abs_diff": 0.0003375084124854766,
+      "mean_l2": 0.00021313676744234066
+    },
+    {
+      "domain": "chexpert",
+      "feature": "v",
+      "n": 762,
+      "cosine_mean": 1.0,
+      "cosine_std": 8.839064632116488e-17,
+      "cosine_p05": 0.9999999999999998,
+      "cosine_p50": 1.0,
+      "cosine_p95": 1.0,
+      "drift_mean": 4.210688374234517e-17,
+      "drift_std": 7.771690098416102e-17,
+      "drift_p95": 2.220446049250313e-16,
+      "drift_max": 2.220446049250313e-16,
+      "max_abs_diff": 0.0,
+      "mean_l2": 0.0
+    },
+    {
+      "domain": "chexpert",
+      "feature": "q",
+      "n": 762,
+      "cosine_mean": 0.38620256881508314,
+      "cosine_std": 0.41304599192941993,
+      "cosine_p05": -0.4105153848776953,
+      "cosine_p50": 0.4693809055454148,
+      "cosine_p95": 0.9051693746338054,
+      "drift_mean": 0.6137974311849168,
+      "drift_std": 0.41304599192941993,
+      "drift_p95": 1.4105153848776952,
+      "drift_max": 1.9006698220660345,
+      "max_abs_diff": 0.00035197641682316316,
+      "mean_l2": 0.00022031537464527426
+    },
+    {
+      "domain": "chexpert",
+      "feature": "z",
+      "n": 762,
+      "cosine_mean": 0.9999999728749811,
+      "cosine_std": 1.883708400204856e-08,
+      "cosine_p05": 0.999999935094386,
+      "cosine_p50": 0.9999999777004744,
+      "cosine_p95": 0.9999999932878633,
+      "drift_mean": 2.71250189311886e-08,
+      "drift_std": 1.883708400204856e-08,
+      "drift_p95": 6.490561394456582e-08,
+      "drift_max": 1.3206812787824873e-07,
+      "max_abs_diff": 0.00035197641682316316,
+      "mean_l2": 0.00022031537464527426
+    }
+  ],
+  "text": [
+    {
+      "class_name": "Atelectasis",
+      "polarity": "positive",
+      "cosine_vs_mean": 0.9998238177171697,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.018770551339345916,
+      "single_norm": 1.0000001016101174,
+      "mean_norm": 0.9998246389554514
+    },
+    {
+      "class_name": "Atelectasis",
+      "polarity": "negative",
+      "cosine_vs_mean": 0.9998233419389381,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.018795889287866893,
+      "single_norm": 0.999999961417077,
+      "mean_norm": 0.9997994846702363
+    },
+    {
+      "class_name": "Atelectasis",
+      "polarity": "difference",
+      "cosine_vs_mean": 0.6949569330993998,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.014901961083549966,
+      "single_norm": 0.02071644409155861,
+      "mean_norm": 0.014811821812821856
+    },
+    {
+      "class_name": "Cardiomegaly",
+      "polarity": "positive",
+      "cosine_vs_mean": 0.999833954290973,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01822262443932251,
+      "single_norm": 1.0000000222522492,
+      "mean_norm": 0.999820567531589
+    },
+    {
+      "class_name": "Cardiomegaly",
+      "polarity": "negative",
+      "cosine_vs_mean": 0.9997920328373446,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.020393407599142547,
+      "single_norm": 0.9999999967084426,
+      "mean_norm": 0.9997931578930765
+    },
+    {
+      "class_name": "Cardiomegaly",
+      "polarity": "difference",
+      "cosine_vs_mean": 0.6006717136578649,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.015734816371815546,
+      "single_norm": 0.01967469379856917,
+      "mean_norm": 0.01221395056439058
+    },
+    {
+      "class_name": "Consolidation",
+      "polarity": "positive",
+      "cosine_vs_mean": 0.9998057159274235,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.019711244346942835,
+      "single_norm": 1.000000053449372,
+      "mean_norm": 0.9997536798382661
+    },
+    {
+      "class_name": "Consolidation",
+      "polarity": "negative",
+      "cosine_vs_mean": 0.9998361957608195,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.018099313543227274,
+      "single_norm": 1.0000000150306794,
+      "mean_norm": 0.9997770977161832
+    },
+    {
+      "class_name": "Consolidation",
+      "polarity": "difference",
+      "cosine_vs_mean": 0.5424438521567654,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.016983300652409865,
+      "single_norm": 0.020031810947381018,
+      "mean_norm": 0.013153465418826405
+    },
+    {
+      "class_name": "Edema",
+      "polarity": "positive",
+      "cosine_vs_mean": 0.99978238471631,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.020861057240912386,
+      "single_norm": 1.0000001077876601,
+      "mean_norm": 0.9997623821415142
+    },
+    {
+      "class_name": "Edema",
+      "polarity": "negative",
+      "cosine_vs_mean": 0.9998213328523279,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01890251019591014,
+      "single_norm": 0.9999999491343423,
+      "mean_norm": 0.9997707383429678
+    },
+    {
+      "class_name": "Edema",
+      "polarity": "difference",
+      "cosine_vs_mean": 0.6197717509173462,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01744819457002274,
+      "single_norm": 0.0221760475533623,
+      "mean_norm": 0.014994031292906267
+    },
+    {
+      "class_name": "Pleural Effusion",
+      "polarity": "positive",
+      "cosine_vs_mean": 0.9998919646425201,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01469913826467861,
+      "single_norm": 1.0000000151087405,
+      "mean_norm": 0.9998170406159647
+    },
+    {
+      "class_name": "Pleural Effusion",
+      "polarity": "negative",
+      "cosine_vs_mean": 0.999871868783899,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01600776864609107,
+      "single_norm": 0.9999999168196565,
+      "mean_norm": 0.9998199680243175
+    },
+    {
+      "class_name": "Pleural Effusion",
+      "polarity": "difference",
+      "cosine_vs_mean": 0.5972572640301186,
+      "shared_max_abs_diff": 0.0,
+      "l2_vs_mean": 0.01498254250557836,
+      "single_norm": 0.01867920481306469,
+      "mean_norm": 0.011319725839738799
+    }
+  ],
+  "domain_gaps": [
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 0.055698415425338606,
+      "covariance_frobenius": 0.00796484089612315
+    },
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 0.06708853261078217,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 0.054752698032562365,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 0.061175517545056436,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 0.08206316177894037,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "v",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 0.05816367503406955,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 6.27975516755745e-05,
+      "covariance_frobenius": 9.467999691421165e-09
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 4.892756166129713e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 2.4149810115364225e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 7.96785363459698e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 0.00014408545821108744,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "q",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 8.464172425333965e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 0.05569845082608756,
+      "covariance_frobenius": 0.007964853526521716
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 0.06708855045217679,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 0.054752703358448764,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 0.061175569434004144,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 0.08206328827055255,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained",
+      "feature": "z",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 0.05816373662077024,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 0.055698415425338606,
+      "covariance_frobenius": 0.00796484089612315
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 0.06708853261078217,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 0.054752698032562365,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 0.061175517545056436,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 0.08206316177894037,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 0.05816367503406955,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 4.306123654960753e-05,
+      "covariance_frobenius": 5.6541051381211844e-09
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 6.050667331830554e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 2.72908562363558e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 3.563119346870058e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 7.250347101148903e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 4.76281847992768e-05,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "All",
+      "source_n": 206,
+      "target_n": 762,
+      "centroid_l2": 0.055698432070963096,
+      "covariance_frobenius": 0.007964844821543138
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "Atelectasis",
+      "source_n": 61,
+      "target_n": 161,
+      "centroid_l2": 0.06708855989604709,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "Cardiomegaly",
+      "source_n": 71,
+      "target_n": 89,
+      "centroid_l2": 0.05475270483396955,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "Consolidation",
+      "source_n": 13,
+      "target_n": 52,
+      "centroid_l2": 0.06117552792160813,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "Edema",
+      "source_n": 28,
+      "target_n": 197,
+      "centroid_l2": 0.08206319380763735,
+      "covariance_frobenius": null
+    },
+    {
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "class_name": "Pleural Effusion",
+      "source_n": 48,
+      "target_n": 249,
+      "centroid_l2": 0.058163694534587744,
+      "covariance_frobenius": null
+    }
+  ],
+  "svd": [
+    {
+      "domain": "mimic",
+      "method": "pretrained",
+      "feature": "v",
+      "n": 206,
+      "energy_10": 0.9134452727428137,
+      "energy_50": 0.9750263240957773,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "n": 206,
+      "energy_10": 0.9134452727428137,
+      "energy_50": 0.9750263240957773,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained",
+      "feature": "q",
+      "n": 206,
+      "energy_10": null,
+      "energy_50": null,
+      "dims_90": 2,
+      "rank": 5,
+      "overlap_k": 5,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "n": 206,
+      "energy_10": null,
+      "energy_50": null,
+      "dims_90": 3,
+      "rank": 5,
+      "overlap_k": 5,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained",
+      "feature": "z",
+      "n": 206,
+      "energy_10": 0.9134450862737483,
+      "energy_50": 0.9750262726060354,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "mimic",
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "n": 206,
+      "energy_10": 0.9134451996994281,
+      "energy_50": 0.975026306849317,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 0.9999987388452627
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained",
+      "feature": "v",
+      "n": 206,
+      "energy_10": 0.9185490833140214,
+      "energy_50": 0.9785061604607619,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained_5prompts",
+      "feature": "v",
+      "n": 206,
+      "energy_10": 0.9185490833140214,
+      "energy_50": 0.9785061604607619,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained",
+      "feature": "q",
+      "n": 206,
+      "energy_10": null,
+      "energy_50": null,
+      "dims_90": 2,
+      "rank": 5,
+      "overlap_k": 5,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained_5prompts",
+      "feature": "q",
+      "n": 206,
+      "energy_10": null,
+      "energy_50": null,
+      "dims_90": 3,
+      "rank": 5,
+      "overlap_k": 5,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained",
+      "feature": "z",
+      "n": 206,
+      "energy_10": 0.918548859378038,
+      "energy_50": 0.9785061045787666,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 1.0
+    },
+    {
+      "domain": "chexpert",
+      "method": "pretrained_5prompts",
+      "feature": "z",
+      "n": 206,
+      "energy_10": 0.9185489471749471,
+      "energy_50": 0.9785061396928585,
+      "dims_90": 9,
+      "rank": 205,
+      "overlap_k": 10,
+      "overlap_vs_single": 0.9999989990357163
+    }
+  ]
+}

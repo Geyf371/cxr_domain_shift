@@ -1,0 +1,3 @@
+domain,evaluable_patients,valid_label_pairs,corrected_labels,regressed_labels,patients_with_correction,patients_with_regression,patients_with_both_correction_and_regression
+mimic,206,381,57,80,46,66,17
+chexpert,762,1339,200,208,185,180,34

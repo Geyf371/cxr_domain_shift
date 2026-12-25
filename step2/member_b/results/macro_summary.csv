@@ -1,0 +1,5 @@
+domain,method,input_images,evaluable_images,skipped_no_valid_images,threshold,macro_auc,macro_auc_valid_classes,macro_f1,macro_f1_valid_classes,macro_auprc,macro_auprc_valid_classes
+mimic,pretrained,500,206,294,0.5,0.4862214156329202,4,0.38190691667422094,5,0.6074169673863387,5
+mimic,pretrained_5prompts,500,206,294,0.5,0.4057183712015297,4,0.36859101371458536,5,0.5596441494553251,5
+chexpert,pretrained,1000,762,238,0.5,0.3351885111854248,5,0.28918809020328096,5,0.5617886203652518,5
+chexpert,pretrained_5prompts,1000,762,238,0.5,0.397894172129146,5,0.38663923364978237,5,0.5580559403769321,5
